@@ -1,9 +1,13 @@
 # Estimating a Spectral Indicator of Potential Physiological Stress in Maize Using Sentinel-2 and Machine Learning
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Machine Learning](https://img.shields.io/badge/Model-Random%20Forest-green.svg)]
-[![Remote Sensing](https://img.shields.io/badge/Data-Sentinel--2-orange.svg)]
-[![License](https://img.shields.io/badge/License-Academic-lightgrey.svg)]
+<p align="center">
+
+<img src="https://img.shields.io/badge/Python-3.10+-blue.svg">
+<img src="https://img.shields.io/badge/Model-Random%20Forest-green.svg">
+<img src="https://img.shields.io/badge/Data-Sentinel--2-orange.svg">
+<img src="https://img.shields.io/badge/License-Academic-lightgrey.svg">
+
+</p>
 
 ---
 
@@ -41,33 +45,41 @@ The workflow consists of four main stages:
 
 ### 1. Stress Indicator Construction
 
-Sentinel-2 multispectral information was processed to generate spectral variables associated with vegetation response.
+Sentinel-2 multispectral imagery was processed to generate spectral variables associated with maize vegetation response and potential physiological stress conditions.
 
-The dataset includes:
+The dataset integrates Sentinel-2 spectral bands, vegetation indices, and temporal spectral variations throughout the agricultural cycle.
 
-**Sentinel-2 spectral bands:**
+### Sentinel-2 Spectral Bands
 
-- B2
-- B3
-- B4
-- B5
-- B6
-- B7
-- B8
-- B8A
-- B11
-- B12
+The study used the Sentinel-2 MSI bands most relevant for vegetation monitoring, including visible, red-edge, near-infrared, and short-wave infrared regions.
 
-**Spectral indices:**
+| Band | Spectral Region | Main Information |
+|------|-----------------|------------------|
+| B2 | Blue | Atmospheric correction and vegetation reflectance characteristics |
+| B3 | Green | Vegetation vigor and chlorophyll-related response |
+| B4 | Red | Chlorophyll absorption and vegetation condition |
+| B5 | Red Edge | Early vegetation stress detection |
+| B6 | Red Edge | Vegetation structure and chlorophyll variation |
+| B7 | Red Edge | Vegetation biochemical properties |
+| B8 | Near Infrared (NIR) | Biomass and vegetation density |
+| B8A | Narrow Near Infrared | Enhanced vegetation monitoring |
+| B11 | Short Wave Infrared (SWIR) | Vegetation water content and stress response |
+| B12 | Short Wave Infrared (SWIR) | Moisture variation and vegetation stress |
 
-- NDVI
-- NDRE
-- NDWI
-- MSI
-- EVI
-- Red Edge Position (REP)
+### Spectral Indices
 
-Temporal variations between agricultural periods were incorporated to characterize spectral changes throughout the maize crop cycle.
+Vegetation indices were calculated to enhance the detection of vegetation conditions:
+
+| Index | Description |
+|-------|-------------|
+| NDVI | General vegetation vigor indicator |
+| NDRE | Sensitive to chlorophyll variation and red-edge responses |
+| NDWI | Vegetation water content estimation |
+| MSI | Vegetation water stress indicator |
+| EVI | Improved vegetation monitoring under high biomass conditions |
+| REP | Red-edge position related to chlorophyll dynamics |
+
+Temporal variations between agricultural periods were incorporated to characterize spectral changes throughout the maize crop cycle and capture potential stress-related patterns.
 
 ---
 
