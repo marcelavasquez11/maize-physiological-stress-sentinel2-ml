@@ -1,0 +1,8 @@
+Variable,Spearman (r),ANOVA/KW,p-value
+Texture,0.139,136.0,<0.001
+Magnesium,0.227,39.0,<0.001
+ECEC,0.216,39.91,<0.001
+Drought risk,0.19,43.18,<0.001
+pH,0.102,16.65,<0.001
+Phosphorus,0.097,17.73,<0.001
+Degradation,0.041,39.68,<0.01
