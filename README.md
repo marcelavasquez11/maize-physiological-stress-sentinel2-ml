@@ -1,2 +1,309 @@
-# maize-physiological-stress-sentinel2-ml
-Modelo de aprendizaje automático para estimar el estrés fisiológico potencial en cultivos de maíz utilizando imágenes Sentinel-2, variables ambientales y Random Forest.
+# Estimating a Spectral Indicator of Potential Physiological Stress in Maize Using Sentinel-2 and Machine Learning
+
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+[![Machine Learning](https://img.shields.io/badge/Model-Random%20Forest-green.svg)]
+[![Remote Sensing](https://img.shields.io/badge/Data-Sentinel--2-orange.svg)]
+[![License](https://img.shields.io/badge/License-Academic-lightgrey.svg)]
+
+---
+
+## Overview
+
+This repository contains the implementation of the research study:
+
+**"Estimating a Spectral Indicator of Potential Physiological Stress in Maize Using Sentinel-2 and Machine Learning"**
+
+The objective of this work is to estimate a spectral indicator associated with potential physiological stress conditions in maize crops by integrating Sentinel-2 satellite imagery, spectral indices, environmental information, and machine learning techniques.
+
+The proposed methodology combines remote sensing data and Random Forest regression models to characterize spatial patterns related to maize physiological stress across agricultural areas in El Salvador.
+
+---
+
+## Research Objectives
+
+The main objective of this research is:
+
+- To estimate a spectral indicator of potential physiological stress in maize using Sentinel-2 data and machine learning.
+
+The specific objectives are:
+
+- Process Sentinel-2 multispectral imagery for maize crop monitoring.
+- Generate spectral indices related to vegetation physiological conditions.
+- Evaluate different machine learning approaches for stress indicator estimation.
+- Analyze the spatial distribution of predicted stress patterns.
+- Assess spatial consistency through geospatial statistical analysis.
+
+---
+
+## Methodology
+
+The workflow consists of four main stages:
+
+### 1. Stress Indicator Construction
+
+Sentinel-2 multispectral information was processed to generate spectral variables associated with vegetation response.
+
+The dataset includes:
+
+**Sentinel-2 spectral bands:**
+
+- B2
+- B3
+- B4
+- B5
+- B6
+- B7
+- B8
+- B8A
+- B11
+- B12
+
+**Spectral indices:**
+
+- NDVI
+- NDRE
+- NDWI
+- MSI
+- EVI
+- Red Edge Position (REP)
+
+Temporal variations between agricultural periods were incorporated to characterize spectral changes throughout the maize crop cycle.
+
+---
+
+# Machine Learning Models
+
+Four Random Forest regression models were developed and evaluated.
+
+## Model Performance Comparison
+
+| Model | Input Features | R² | MAE |
+|---|---|---|---|
+| Model 01 | Spectral indices | 0.9798 | 0.00238 |
+| Model 02 | Sentinel-2 spectral bands | 0.8566 | 0.0170 |
+| Model 03 | Spectral anomaly indicator | 0.7168 | 0.2651 |
+| Model 04 | Bands + temporal variations | 0.6993 | 0.2697 |
+
+---
+
+## Model 01 - Spectral Indices
+
+This model used vegetation spectral indices as predictors.
+
+Performance:
+
+```
+R² = 0.9798
+MAE = 0.00238
+```
+
+---
+
+## Model 02 - Sentinel-2 Spectral Bands
+
+This model used Sentinel-2 spectral bands as input variables.
+
+Performance:
+
+```
+R² = 0.8566
+MAE = 0.0170
+```
+
+---
+
+## Model 03 - Spectral Anomaly Indicator
+
+This model estimated spectral anomalies associated with potential physiological stress conditions.
+
+Performance:
+
+```
+R² = 0.7168
+MAE = 0.2651
+```
+
+---
+
+## Model 04 - Final Integrated Model
+
+The final model incorporated:
+
+- Sentinel-2 spectral bands.
+- Temporal spectral variations.
+- Agricultural cycle information.
+
+Performance:
+
+```
+R² = 0.6993
+MAE = 0.2697
+```
+
+The final predictions were used for spatial analysis and stress indicator mapping.
+
+---
+
+# Spatial Analysis
+
+The predicted spectral indicator was analyzed using geospatial methods.
+
+## Spatial Distribution
+
+The spatial distribution of the estimated physiological stress indicator was represented through maps generated from georeferenced maize samples.
+
+## Spatial Autocorrelation
+
+Global Moran's I was calculated to evaluate spatial dependency.
+
+Results:
+
+```
+Moran's I = 0.4767
+
+Expected value = -0.0002
+
+p-value = 0.001
+```
+
+The results indicate positive spatial autocorrelation, suggesting spatial clustering patterns in the estimated stress indicator.
+
+---
+
+# Repository Structure
+
+```
+├── data/
+│   ├── predicciones_maiz_estres
+│   ├── puntos_muestreo_maiz
+│   ├── spectral_data_maiz
+│   └── spectral_data_maiz_enriquecido
+│
+├── models/
+│   ├── random_forest_model1.pkl
+│   ├── random_forest_model2.pkl
+│   ├── random_forest_model3.pkl
+│   └── random_forest_model4.pkl
+│
+├── notebooks/
+│   ├── 01_build_stress_index
+│   ├── 02_random_forest_models
+│   ├── 03_external_validation
+│   └── 04_spatial_visualization
+│
+└── results/
+    ├── figures/
+    │   ├── feature_importance_final_model
+    │   ├── feature_importance_model1
+    │   ├── feature_importance_model2
+    │   ├── feature_importance_model3
+    │   ├── maize_potential_map
+    │   ├── moran_scatterplot
+    │   └── physiological_stress_spectral_indicator_map
+    │
+    └── tables/
+        ├── external_consistency_assessment
+        ├── feature_importance_final_model
+        ├── feature_importance_model1
+        ├── feature_importance_model2
+        ├── feature_importance_model3
+        └── model_performance_comparison
+```
+
+---
+
+# Technologies Used
+
+## Programming Language
+
+- Python
+
+## Machine Learning
+
+- Scikit-learn
+- Random Forest Regression
+
+## Remote Sensing
+
+- Sentinel-2 MSI
+- Google Earth Engine
+
+## Geospatial Analysis
+
+- GeoPandas
+- PySAL
+
+## Data Processing
+
+- Pandas
+- NumPy
+
+## Visualization
+
+- Matplotlib
+
+---
+
+# Reproducibility
+
+Clone this repository:
+
+```bash
+git clone https://github.com/marcelavasquez11/Estimating-Maize-Physiological-Stress-Sentinel2-ML.git
+```
+
+Install the required Python libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+Execute the notebooks in the following order:
+
+1. `01_build_stress_index`
+2. `02_random_forest_models`
+3. `03_external_validation`
+4. `04_spatial_visualization`
+
+---
+
+# Dataset Description
+
+The repository includes processed datasets used for model development and evaluation.
+
+The datasets contain:
+
+- Sentinel-2 spectral information.
+- Vegetation indices.
+- Temporal spectral variables.
+- Georeferenced maize samples.
+- Predicted stress indicator values.
+
+Some external agricultural datasets are not included due to data availability restrictions.
+
+---
+
+# Author
+
+**Wendy Marcela Aguilar Vasquez**
+
+Research Project:
+
+**Estimating a Spectral Indicator of Potential Physiological Stress in Maize Using Sentinel-2 and Machine Learning**
+
+---
+
+# Citation
+
+If you use this repository for academic purposes, please cite:
+
+```
+Aguilar Vasquez, W. M.
+Estimating a Spectral Indicator of Potential Physiological Stress in Maize Using Sentinel-2 and Machine Learning.
+```
+
+---
+
+# License
+
+This repository is intended for academic and research purposes.
